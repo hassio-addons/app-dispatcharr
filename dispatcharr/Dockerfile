@@ -1,5 +1,5 @@
 ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
-ARG DISPATCHARR_VERSION="0.32.0"
+ARG DISPATCHARR_VERSION="0.35.1"
 
 # hadolint ignore=DL3006
 FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
