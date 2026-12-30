@@ -6,13 +6,14 @@
 # ==============================================================================
 
 # Refreshing a playlist, pulling a programme guide and matching channels to it
-# all happen out here rather than in a request.
+# all happen out here rather than in a request. So does the work plugins do in
+# the background, which Dispatcharr puts on a queue of its own.
 bashio::log.info "Starting the Celery worker..."
 
 cd /app \
     || bashio::exit.nok "Could not change to the application directory"
 
 exec celery -A dispatcharr worker \
-    --queues celery \
+    --queues celery,plugins \
     --hostname "default@%h" \
     --autoscale 6,1
