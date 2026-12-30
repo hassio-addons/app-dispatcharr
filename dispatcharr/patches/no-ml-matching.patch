@@ -1,15 +1,15 @@
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -29,8 +29,6 @@
+@@ -31,8 +31,6 @@
      "regex",
      "tzlocal",
      "pytz",
--    "torch==2.14.0+cpu",
--    "sentence-transformers==6.0.1",
+-    "torch==2.15.0+cpu",
+-    "sentence-transformers==6.3.0",
      "channels",
      "channels-redis==4.3.0",
      "django-filter",
-@@ -44,15 +42,6 @@
+@@ -46,15 +44,6 @@
  requires = ["hatchling"]
  build-backend = "hatchling.build"
  

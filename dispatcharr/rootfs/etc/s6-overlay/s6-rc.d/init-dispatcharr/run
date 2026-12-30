@@ -11,13 +11,20 @@ declare secret_key
 
 # Everything Dispatcharr keeps lives here: the database, the artwork it has
 # fetched, uploaded playlists, plugins, backups and the DVR's recordings.
+#
+# It also looks through a few of these for new files every so often, playlists
+# and programme guides among them, and that fails altogether when one is not
+# there.
 mkdir -p \
     /data/backups \
     /data/cache \
+    /data/epgs \
     /data/logos \
+    /data/m3us \
     /data/plugins \
     /data/recordings \
-    /data/uploads
+    /data/uploads/epgs \
+    /data/uploads/m3us
 
 # Where the uWSGI socket NGINX talks to is put.
 mkdir -p /run/dispatcharr
