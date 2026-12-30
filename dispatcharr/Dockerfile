@@ -138,8 +138,8 @@ RUN \
         automake=1:1.17-4 \
         build-essential=12.12 \
         libargtable2-dev=13-4 \
-        libavformat-dev=7:7.1.5-0+deb13u1 \
-        libswscale-dev=7:7.1.5-0+deb13u1 \
+        libavformat-dev=7:7.1.6-0+deb13u1 \
+        libswscale-dev=7:7.1.6-0+deb13u1 \
         libtool=2.5.4-4 \
         pkgconf=1.8.1-4 \
     \
@@ -215,11 +215,11 @@ RUN \
     && apt-get update \
     \
     && apt-get install -y --no-install-recommends \
-        ffmpeg=7:7.1.5-0+deb13u1 \
+        ffmpeg=7:7.1.6-0+deb13u1 \
         libargtable2-0=13-4 \
         libpcre2-8-0=10.46-1~deb13u3 \
         libpython3.13=3.13.5-2+deb13u5 \
-        nginx=1.26.3-3+deb13u10 \
+        nginx=1.26.3-3+deb13u12 \
         postgresql-17=17.12-0+deb13u1 \
         procps=2:4.0.4-9 \
         python3.13=3.13.5-2+deb13u5 \
