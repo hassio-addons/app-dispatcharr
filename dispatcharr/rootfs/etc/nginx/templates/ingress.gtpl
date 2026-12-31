@@ -3,6 +3,9 @@ server {
 
     include /etc/nginx/includes/server_params.conf;
 
+    # Home Assistant compresses for the browser, and would unpack this first.
+    gzip off;
+
     allow   172.30.32.2;
     deny    all;
 
@@ -14,8 +17,8 @@ server {
     # which fixes the URLs that come back inside JSON payloads where no rewrite
     # could reach them. As SUB_PATH it is written into the page, which is what
     # the frontend resolves its own requests against.
-    set $script_name $http_x_ingress_path;
-    set $sub_path    $http_x_ingress_path;
+    set $script_name $ingress_prefix;
+    set $sub_path    $ingress_prefix;
 
     # The address players, Plex, Emby, Jellyfin and anything else outside Home
     # Assistant reach this app at. Deliberately not the Ingress path: that is
