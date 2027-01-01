@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.7.0
 ARG DISPATCHARR_VERSION="0.35.1"
 
 # hadolint ignore=DL3006
