@@ -16,6 +16,6 @@ bashio::log.info "Starting PostgreSQL..."
 
 exec s6-setuidgid postgres \
     "/usr/lib/postgresql/${PG_MAJOR}/bin/postgres" \
-        -D /data/postgres \
-        -c listen_addresses= \
-        -c unix_socket_directories=/run/postgresql
+    -D /data/postgres \
+    -c listen_addresses= \
+    -c unix_socket_directories=/run/postgresql

@@ -37,7 +37,7 @@ if ! bashio::fs.file_exists /data/secret_key; then
         > /data/secret_key
     chmod 600 /data/secret_key
 fi
-secret_key=$(</data/secret_key)
+secret_key=$(< /data/secret_key)
 printf "%s" "${secret_key}" \
     > /var/run/s6/container_environment/DJANGO_SECRET_KEY
 
@@ -65,7 +65,7 @@ printf "%s" "${pg_major}" > /var/run/s6/container_environment/PG_MAJOR
 # The release that actually moves between majors has to loosen this to let its
 # own upgrade step run. POSTGRES-UPGRADE.md covers what that involves.
 if bashio::fs.file_exists /data/postgres/PG_VERSION; then
-    pg_existing=$(</data/postgres/PG_VERSION)
+    pg_existing=$(< /data/postgres/PG_VERSION)
     if [[ "${pg_existing}" != "${pg_major}" ]]; then
         bashio::log.fatal
         bashio::log.fatal "This app now ships PostgreSQL ${pg_major}, but the database in"
@@ -114,11 +114,11 @@ chmod 700 /data/postgres
 # Dispatcharr wants Python's own level names rather than this app's.
 log_level="INFO"
 case "$(bashio::string.lower "$(bashio::config 'log_level' 'info')")" in
-    trace|debug)    log_level="DEBUG" ;;
-    info|notice)    log_level="INFO" ;;
-    warning)        log_level="WARNING" ;;
-    error)          log_level="ERROR" ;;
-    fatal)          log_level="CRITICAL" ;;
+    trace | debug) log_level="DEBUG" ;;
+    info | notice) log_level="INFO" ;;
+    warning) log_level="WARNING" ;;
+    error) log_level="ERROR" ;;
+    fatal) log_level="CRITICAL" ;;
 esac
 printf "%s" "${log_level}" \
     > /var/run/s6/container_environment/DISPATCHARR_LOG_LEVEL
